@@ -1,0 +1,834 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Переводы статей Pinecone о Retrieval-Augmented Generation на русский язык">
+      
+      
+      
+        <link rel="canonical" href="https://galaersh-ai.github.io/rag-articles-ru/article-1-what-is-rag/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../article-2-rag-2025/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Что такое RAG и как он работает - RAG: полное руководство</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rag" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href=".." title="RAG: полное руководство" class="md-header__button md-logo" aria-label="RAG: полное руководство" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RAG: полное руководство
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Что такое RAG и как он работает
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/galaersh-ai/rag-articles-ru" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    galaersh-ai/rag-articles-ru
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Вкладки" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Главная
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Что такое RAG и как он работает
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../article-2-rag-2025/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  RAG в 2025 году
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RAG: полное руководство" class="md-nav__button md-logo" aria-label="RAG: полное руководство" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RAG: полное руководство
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/galaersh-ai/rag-articles-ru" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    galaersh-ai/rag-articles-ru
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Что такое RAG и как он работает
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Что такое RAG и как он работает
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что такое RAG и как он работает
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ограничения фундаментальных моделей
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ограничения фундаментальных моделей">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#knowledge-cutoffs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Границы знаний (knowledge cutoffs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Недостаточная глубина в узкоспециализированных областях
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отсутствие приватных или проприетарных данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Потеря доверия
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Генерация ответа носит вероятностный характер
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retrieval-augmented-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Что такое генерация с дополненной выборкой (Retrieval-Augmented Generation)?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rag-agentic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RAG в поддержку агентных (agentic) рабочих процессов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rag_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как работает генерация с дополненной выборкой (RAG)?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Как работает генерация с дополненной выборкой (RAG)?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ingestion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ingestion (загрузка данных)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ingestion (загрузка данных)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chunking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Разбиение данных на чанки (chunking)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Создание векторных представлений (embeddings)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Загрузка данных в векторную базу данных
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retrieval (извлечение)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#augmentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Augmentation (дополнение)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generation (генерация)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Заключение
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../article-2-rag-2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG в 2025 году
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>Что такое RAG и как он работает</h1>
+
+<h2 id="rag">Что такое RAG и как он работает</h2>
+<p><em>Оригинал: <a href="https://www.pinecone.io/learn/retrieval-augmented-generation/">What is Retrieval-Augmented Generation?</a> — Pinecone</em></p>
+<p>Фундаментальные модели (foundation models) не только «застряли в прошлом», но и намеренно генерируют естественно звучащие и разнообразные ответы. И то и другое может приводить к уверенным, но неточным и нерелевантным результатам. Такое поведение называют «галлюцинацией» (hallucination).</p>
+<p>В этой статье мы рассмотрим ограничения фундаментальных моделей и то, как генерация с дополненной выборкой (retrieval-augmented generation, RAG) помогает преодолеть эти ограничения на благо чат-приложений, поиска и агентных (agentic) рабочих процессов.</p>
+<h2 id="_1">Ограничения фундаментальных моделей</h2>
+<p>Продукты, построенные только на фундаментальных моделях, впечатляют, но не лишены недостатков, поскольку у фундаментальных моделей есть ряд ограничений:</p>
+<h3 id="knowledge-cutoffs">Границы знаний (knowledge cutoffs)</h3>
+<p>Если вы спросите современные модели о недавних событиях — например, о баскетбольном матче НБА на прошлой неделе или о том, как пользоваться функциями новейшей модели iPhone, — они могут уверенно выдать устаревшую или полностью выдуманную информацию, то есть те самые галлюцинации, о которых мы упомянули выше.</p>
+<p>Модели обучаются на огромных наборах данных, содержащих годы человеческих знаний и творческих результатов — из репозиториев кода, книг, веб-сайтов, диалогов, научных статей и многого другого. Но после обучения эти данные «замораживаются» на определённый момент времени — это и есть «граница знаний» (cutoff). Такая граница создаёт пробел в знаниях, из-за чего модель генерирует правдоподобные, но неверные ответы на вопросы о недавних событиях.</p>
+<h3 id="_2">Недостаточная глубина в узкоспециализированных областях</h3>
+<p>Фундаментальные модели обладают широкими знаниями, но им может не хватать глубины в специализированных областях. Качественные наборы данных для какой-то области могут не существовать в открытом доступе — не обязательно потому, что они закрытые, а потому, что они узкоспециализированные. Представьте медицинскую модель, которая разбирается в анатомии, заболеваниях и хирургических методах, но испытывает трудности с редкими генетическими заболеваниями и передовыми методами лечения. Такие данные могут существовать в открытом доступе и использоваться при обучении, но их может оказаться недостаточно для корректного обучения модели. Кроме того, для контекстуализации этой информации в процессе обучения требуются знания экспертного уровня.</p>
+<p>Это ограничение может приводить к неполным или нерелевантным ответам.</p>
+<h3 id="_3">Отсутствие приватных или проприетарных данных</h3>
+<p>В случае универсальных публичных моделей ваши данные не находятся в открытом доступе и недоступны во время обучения. Это значит, что модели не знают специфики вашего бизнеса — будь то внутренние процессы и политики компании, данные о сотрудниках, переписка по электронной почте или даже коммерческая тайна. И на то есть веская причина: если бы эти данные попали в обучающую выборку, любой пользователь модели потенциально получил бы доступ к приватной и проприетарной информации вашей компании.</p>
+<p>Опять же, это ограничение может приводить к неполным или нерелевантным ответам, снижая полезность модели для решения ваших конкретных бизнес-задач.</p>
+<h3 id="_4">Потеря доверия</h3>
+<p>Модели, как правило, не могут указать источники, на которые опирается конкретный ответ. Без ссылок и цитирования пользователю приходится либо доверять ответу, либо проверять утверждение самостоятельно. Учитывая, что модели обучаются на огромных объёмах публичных данных, существует вероятность, что сгенерированный ответ основан на неавторитетном источнике.</p>
+<p>Когда генерируется неточная, нерелевантная и бесполезная информация, пользователи теряют доверие к самой модели, даже если такое поведение заложено в самой природе фундаментальных моделей.</p>
+<h3 id="_5">Генерация ответа носит вероятностный характер</h3>
+<p>Галлюцинации часто являются следствием только что описанных ограничений. Однако модели обучаются на разнообразных данных, которые могут содержать противоречия, ошибки и неоднозначную информацию (помимо корректных данных). Из-за этого модели присваивают вероятности всем возможным продолжениям, включая неверные. Из-за случайности сэмплирования, задаваемой такими параметрами, как temperature и top k, в сочетании с тем, как пользователь формулирует промпт (prompt) — а он может быть слишком расплывчатым или содержать вводящий в заблуждение контекст, — модель может выбрать неверное продолжение. В результате в ответе могут появиться галлюцинации.</p>
+<p>Кроме того, модели не всегда различают, что они знают, а что — нет, и звучат уверенно даже тогда, когда информация неполная, неточная или нерелевантная. Галлюцинации могут приводить к нежелательному поведению и даже быть опасными. Например, неточный, но очень убедительный медицинский отчёт может привести к опасному для жизни лечению — или к его полному отсутствию.</p>
+<p>Эти ограничения фундаментальных моделей могут ударить по вашей прибыли и подорвать доверие пользователей. Генерация с дополненной выборкой (RAG) помогает преодолеть эти ограничения.</p>
+<h2 id="retrieval-augmented-generation">Что такое генерация с дополненной выборкой (Retrieval-Augmented Generation)?</h2>
+<p>Генерация с дополненной выборкой, или RAG, — это техника, которая использует авторитетные внешние данные для повышения точности, релевантности и полезности ответов модели. Она работает за счёт четырёх ключевых компонентов, которые мы подробнее рассмотрим далее в этой статье:</p>
+<ul>
+<li><strong>Ingestion (загрузка данных):</strong> авторитетные данные, например проприетарные данные компании, загружаются в источник данных, такой как векторная база данных (vector database) Pinecone</li>
+<li><strong>Retrieval (извлечение):</strong> релевантные данные извлекаются из внешнего источника на основе запроса пользователя</li>
+<li><strong>Augmentation (дополнение):</strong> извлечённые данные и запрос пользователя объединяются в промпт, чтобы снабдить модель контекстом для этапа генерации</li>
+<li><strong>Generation (генерация):</strong> модель генерирует ответ на основе дополненного промпта, используя контекст для получения более точного и релевантного результата</li>
+</ul>
+<p>Объединяя релевантные данные из внешнего источника с запросом пользователя и передавая их модели в качестве контекста для этапа генерации, мы побуждаем модель генерировать более точный и релевантный ответ.</p>
+<p>RAG даёт следующие преимущества:</p>
+<ul>
+<li><strong>Доступ к данным в реальном времени, а также к проприетарным и узкоспециализированным данным:</strong> вы можете привлекать релевантные для вашей ситуации знания — текущие события, новости, социальные сети, данные клиентов, проприетарные данные</li>
+<li><strong>Укрепление доверия:</strong> более релевантные и точные результаты с большей вероятностью заслуживают доверие, а ссылки на источники позволяют проводить проверку человеком</li>
+<li><strong>Больше контроля:</strong> вы контролируете, какие источники используются, доступ к данным в реальном времени, авторизацию доступа к данным, защитные ограничения/безопасность/соответствие требованиям, отслеживаемость и цитирование источников, стратегии извлечения, стоимость, а также можете настраивать каждый компонент независимо от остальных</li>
+<li><strong>Экономическая эффективность</strong> по сравнению с альтернативами — такими как обучение или переобучение собственной модели, fine-tuning (дообучение) или «заполнение» контекстного окна (context window): создание фундаментальных моделей требует больших затрат и специализированных знаний, как и fine-tuning; чем больше контекста отправляется модели, тем выше стоимость</li>
+</ul>
+<h2 id="rag-agentic">RAG в поддержку агентных (agentic) рабочих процессов</h2>
+<p>Однако такой традиционный подход к RAG довольно прост: обычно есть векторная база данных и один промпт с контекстом, который отправляется модели для генерации ответа. С развитием ИИ-агентов (agents) именно агенты теперь выступают оркестраторами ключевых компонентов RAG, чтобы:</p>
+<ul>
+<li>формулировать более эффективные запросы</li>
+<li>обращаться к дополнительным инструментам извлечения</li>
+<li>оценивать точность и релевантность извлечённого контекста</li>
+<li>применять рассуждение для проверки извлечённой информации, чтобы принять её или отбросить</li>
+</ul>
+<p>Эти операции могут выполняться одним или несколькими агентами в рамках более крупного итеративного плана. Агенты как оркестраторы RAG открывают ещё больше возможностей для проверки, уточнения запросов, рассуждения и валидации контекста, что позволяет им принимать более качественные решения, совершать более обоснованные действия и генерировать более точные и релевантные ответы.</p>
+<p>Теперь, когда мы разобрались, что такое RAG, давайте подробнее рассмотрим, как он работает.</p>
+<h2 id="rag_1">Как работает генерация с дополненной выборкой (RAG)?</h2>
+<p>RAG повышает точность и релевантность ответов LLM (больших языковых моделей), опираясь на авторитетные источники данных — такие как проприетарные, узкоспециализированные данные и информация в реальном времени. Но прежде чем разбираться, как именно он это делает, зададимся вопросами: нужен ли вам RAG вообще и как понять, что он работает?</p>
+<p>Здесь на помощь приходят ground truth evaluations (оценки на эталонных данных). Чтобы корректно развернуть любое приложение, нужно понимать, когда оно работает правильно. ИИ-приложения не исключение, поэтому крайне важно определить набор запросов и ожидаемых ответов на них — только так можно понять, работает ли ваше приложение. Поддержание этого набора оценок в актуальном состоянии также критически важно, чтобы со временем понимать, что улучшать и работают ли эти улучшения. RAG — лишь одна из возможных оптимизаций; существуют и другие, например переписывание запросов (query rewriting), расширение чанков (chunk expansion), графы знаний (knowledge graphs) и многое другое.</p>
+<p>Имея хорошую базовую метрику (baseline), можно переходить к реализации четырёх основных компонентов RAG:</p>
+<h3 id="ingestion">Ingestion (загрузка данных)</h3>
+<p>В простом традиционном RAG данные извлекаются из векторной базы данных, например Pinecone, с помощью семантического поиска (semantic search), который определяет истинный смысл запроса пользователя и извлекает релевантную информацию, а не просто сопоставляет ключевые слова из запроса. Здесь мы будем использовать Pinecone в качестве примера, но эта концепция применима ко всем векторным базам данных.</p>
+<p>Но прежде чем извлекать данные, их нужно загрузить. Вот шаги по добавлению данных в базу данных:</p>
+<h4 id="chunking">Разбиение данных на чанки (chunking)</h4>
+<p>На этапе загрузки вы загружаете свои авторитетные данные в Pinecone в виде векторов. У вас могут быть структурированные или неструктурированные данные в форме текста, PDF-файлов, писем, внутренних вики или баз данных. После очистки данных может потребоваться разбить их на чанки, разделив каждый фрагмент данных или документ на более мелкие части. В зависимости от типа ваших данных, характера запросов пользователей и того, как результаты будут использоваться в приложении, нужно выбрать стратегию разбиения на чанки (chunking).</p>
+<h4 id="embeddings">Создание векторных представлений (embeddings)</h4>
+<p>Затем с помощью модели эмбеддингов (embedding model) вы преобразуете каждый чанк в вектор и загружаете его в векторную базу данных. Модель эмбеддингов — это особый тип LLM, который преобразует чанк данных в векторное представление (vector embedding) — числовое представление смысла данных. Это позволяет компьютерам искать похожие элементы на основе векторного представления хранящихся данных.</p>
+<h4 id="_6">Загрузка данных в векторную базу данных</h4>
+<p>Получив векторы, вы загружаете их в векторную базу данных. Этот этап загрузки, скорее всего, происходит офлайн, независимо от вашего приложения и рабочего процесса пользователя. Однако если ваши данные меняются — например, обновляются складские запасы, — вы можете обновлять индекс в реальном времени, чтобы предоставлять пользователям актуальную информацию.</p>
+<p>Теперь, когда векторная база данных содержит векторные представления ваших исходных данных, следующим шагом идёт извлечение (retrieval).</p>
+<h3 id="retrieval">Retrieval (извлечение)</h3>
+<p>Простейший подход к извлечению использует только семантический поиск. Но, применяя гибридный поиск (hybrid search), который сочетает семантический поиск (на плотных векторах, dense vectors) и лексический поиск (lexical search, на разреженных векторах, sparse vectors), можно ещё сильнее улучшить результаты. Это становится актуальным, когда пользователи не всегда используют одни и те же формулировки для обсуждения темы (семантический поиск) и обращаются к внутреннему, узкоспециализированному языку (лексический или ключевой поиск) — например, к аббревиатурам, названиям продуктов или команд.</p>
+<p>Во время извлечения мы создаём векторное представление из запроса пользователя и используем его для поиска по векторам в базе данных. При гибридном поиске запрос выполняется либо по единому гибридному индексу, либо сразу по плотному и разреженному индексам. Затем результаты объединяются и дедуплицируются, а модель переранжирования (reranking) переупорядочивает их на основе единой оценки релевантности, после чего возвращаются наиболее подходящие совпадения.</p>
+<h3 id="augmentation">Augmentation (дополнение)</h3>
+<p>Получив наиболее релевантные совпадения на этапе извлечения, вы формируете дополненный промпт, включающий и результаты поиска, и запрос пользователя, и отправляете его в LLM. Именно здесь и происходит «магия».</p>
+<p>Дополненный промпт может выглядеть так:</p>
+<pre><code>QUESTION:
+&lt;the user's question&gt;
+CONTEXT:
+&lt;the search results to use as context&gt;
+Using the CONTEXT provided, answer the QUESTION. Keep your answer grounded in the facts of the CONTEXT. If the CONTEXT doesn't contain the answer to the QUESTION, say you don't know.
+</code></pre>
+<p>Отправляя в LLM и результаты поиска, и вопрос пользователя в качестве контекста, вы побуждаете модель использовать более точную и релевантную информацию из результатов поиска на следующем этапе — генерации.</p>
+<h3 id="generation">Generation (генерация)</h3>
+<p>Благодаря дополненному промпту LLM получает доступ к наиболее релевантным и подтверждённым фактам из вашей векторной базы данных, поэтому приложение может дать пользователю точный ответ, снижая вероятность галлюцинаций.</p>
+<p>Однако RAG уже не сводится просто к поиску нужного фрагмента информации для ответа модели. В агентном RAG (agentic RAG) речь идёт о том, чтобы решать, какие вопросы задавать, какие инструменты использовать и когда, а затем объединять результаты для обоснования ответов.</p>
+<p>В этом простом варианте LLM выступает в роли агента и сам решает, какие инструменты извлечения использовать и когда, а также как к ним обращаться.</p>
+<h2 id="_7">Заключение</h2>
+<p>Генерация с дополненной выборкой прошла путь от модного термина до незаменимого фундамента ИИ-приложений. Она сочетает широкие возможности фундаментальных моделей с авторитетными и проприетарными знаниями вашей компании. По мере того как ИИ-агенты берут на себя всё более сложные сценарии — от поддержки специалистов, обслуживающих сложное производственное оборудование, до массового развёртывания узкоспециализированных агентов, — RAG остаётся актуальным и в 2025 году. Он критически важен для создания точных, релевантных и ответственных ИИ-приложений, которые выходят за рамки простого поиска информации. По мере того как ИИ-агенты становятся всё более автономными и справляются со всё более сложными рабочими процессами, им потребуется обосновывать свои рассуждения с помощью ваших приватных и узкоспециализированных данных через RAG. Вопрос уже не в том, внедрять ли RAG, а в том, как спроектировать его наиболее эффективно под ваш конкретный сценарий использования и требования к данным.</p>
+<p>Об эволюции этого подхода в эпоху агентов, где рассуждение смещается от извлечения к компиляции, читайте в разделе об уровне движка знаний (knowledge engine layer).</p>
+<p>Хотите разобраться в примере кода с RAG? Создайте бесплатную учётную запись Pinecone и изучите наши примеры ноутбуков, чтобы реализовать генерацию с дополненной выборкой с помощью Pinecone, или начните работу с Pinecone Assistant, чтобы быстро создавать чат-приложения и агентные приложения промышленного уровня.</p>
+<p>Была ли эта статья полезной?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "toc.integrate", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
