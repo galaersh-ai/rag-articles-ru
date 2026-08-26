@@ -1,0 +1,34 @@
+site_name: "RAG: полное руководство"
+site_description: "Переводы статей Pinecone о Retrieval-Augmented Generation на русский язык"
+site_url: https://galaersh-ai.github.io/rag-articles-ru/
+repo_url: https://github.com/galaersh-ai/rag-articles-ru
+repo_name: galaersh-ai/rag-articles-ru
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Тёмная тема
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Светлая тема
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - toc.integrate
+    - content.code.copy
+
+nav:
+  - Главная: index.md
+  - Что такое RAG и как он работает: article-1-what-is-rag.md
+  - RAG в 2025 году: article-2-rag-2025.md
